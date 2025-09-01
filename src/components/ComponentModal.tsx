@@ -10,6 +10,40 @@ interface ComponentModalProps {
 
 type TabType = 'preview' | 'html' | 'css' | 'js';
 
+// Enhanced code display component with line numbers
+interface CodeDisplayProps {
+  code: string;
+  language: string;
+}
+
+const CodeDisplay: React.FC<CodeDisplayProps> = ({ code, language }) => {
+  const lines = code.split('\n');
+  
+  return (
+    <div className="h-full max-h-[60vh] overflow-auto scrollbar-thin scrollbar-thumb-gray-600 scrollbar-track-gray-800 border border-gray-700 rounded-lg bg-gray-900">
+      <div className="flex text-sm min-h-full">
+        {/* Line numbers */}
+        <div className="flex-shrink-0 p-4 pr-2 bg-gray-800/50 border-r border-gray-700 select-none sticky left-0">
+          {lines.map((_, index) => (
+            <div key={index} className="text-gray-500 text-right leading-6 font-mono">
+              {index + 1}
+            </div>
+          ))}
+        </div>
+        
+        {/* Code content */}
+        <div className="flex-1 p-4 pl-4 overflow-x-auto">
+          <pre className="min-h-full whitespace-pre">
+            <code className={`language-${language} text-gray-200 leading-6 font-mono text-sm`}>
+              {code}
+            </code>
+          </pre>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 export function ComponentModal({ component, isOpen, onClose }: ComponentModalProps) {
   const [activeTab, setActiveTab] = useState<TabType>('preview');
   const [copied, setCopied] = useState<string>('');
@@ -74,7 +108,7 @@ ${component.js}
       {/* Modal */}
       <div className="relative bg-gray-800 rounded-xl border border-gray-700 w-full max-w-6xl max-h-[90vh] flex flex-col animate-slide-up">
         {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-gray-700">
+        <div className="flex items-center justify-between p-6 border-b border-gray-700 flex-shrink-0">
           <div className="flex items-center gap-4">
             <div>
               <h2 className="text-2xl font-bold text-white">{component.name}</h2>
@@ -132,7 +166,7 @@ ${component.js}
         </div>
 
         {/* Tags */}
-        <div className="px-6 py-4 border-b border-gray-700">
+        <div className="px-6 py-4 border-b border-gray-700 flex-shrink-0">
           <div className="flex flex-wrap gap-2">
             {component.tags.map((tag) => (
               <span
@@ -146,7 +180,7 @@ ${component.js}
         </div>
 
         {/* Tabs */}
-        <div className="flex border-b border-gray-700">
+        <div className="flex border-b border-gray-700 flex-shrink-0">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             return (
@@ -167,24 +201,26 @@ ${component.js}
         </div>
 
         {/* Content */}
-        <div className="flex-1 overflow-hidden">
+        <div className="flex-1 overflow-hidden min-h-0">
           {activeTab === 'preview' && (
-            <div className="h-full p-6 overflow-auto">
-              <div className="bg-gray-900 rounded-xl p-8 border border-gray-600 min-h-[300px] flex items-center justify-center">
-                <div 
-                  className="preview-content"
-                  dangerouslySetInnerHTML={{ 
-                    __html: `
-                      <style>
-                        ${component.css}
-                        .preview-content * {
-                          margin: 0 !important;
-                        }
-                      </style>
-                      ${component.html}
-                    `
-                  }}
-                />
+            <div className="h-full p-6 bg-gray-900/30">
+              <div className="h-full overflow-auto scrollbar-thin scrollbar-thumb-gray-600 scrollbar-track-gray-800 border border-gray-600 rounded-lg">
+                <div className="bg-gray-900 p-8 min-h-full flex items-center justify-center">
+                  <div 
+                    className="preview-content w-full"
+                    dangerouslySetInnerHTML={{ 
+                      __html: `
+                        <style>
+                          ${component.css}
+                          .preview-content * {
+                            margin: 0 !important;
+                          }
+                        </style>
+                        ${component.html}
+                      `
+                    }}
+                  />
+                </div>
               </div>
             </div>
           )}
@@ -203,10 +239,8 @@ ${component.js}
                   {copied === 'html' ? 'Copied!' : 'Copy'}
                 </button>
               </div>
-              <div className="flex-1 overflow-auto p-4">
-                <pre className="text-sm">
-                  <code className="language-html">{component.html}</code>
-                </pre>
+              <div className="flex-1 p-4 bg-gray-900/50">
+                <CodeDisplay code={component.html} language="html" />
               </div>
             </div>
           )}
@@ -225,10 +259,8 @@ ${component.js}
                   {copied === 'css' ? 'Copied!' : 'Copy'}
                 </button>
               </div>
-              <div className="flex-1 overflow-auto p-4">
-                <pre className="text-sm">
-                  <code className="language-css">{component.css}</code>
-                </pre>
+              <div className="flex-1 p-4 bg-gray-900/50">
+                <CodeDisplay code={component.css} language="css" />
               </div>
             </div>
           )}
@@ -247,10 +279,8 @@ ${component.js}
                   {copied === 'js' ? 'Copied!' : 'Copy'}
                 </button>
               </div>
-              <div className="flex-1 overflow-auto p-4">
-                <pre className="text-sm">
-                  <code className="language-javascript">{component.js}</code>
-                </pre>
+              <div className="flex-1 p-4 bg-gray-900/50">
+                <CodeDisplay code={component.js} language="javascript" />
               </div>
             </div>
           )}

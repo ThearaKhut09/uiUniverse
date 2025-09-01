@@ -330,25 +330,29 @@ export function ComponentSubmissionModal({ isOpen, onClose, onSubmit }: Componen
             </div>
 
             {/* Code Editor */}
-            <div className="flex-1 p-4">
-              <textarea
-                value={formData[activeTab]}
-                onChange={(e) => setFormData(prev => ({ ...prev, [activeTab]: e.target.value }))}
-                className="w-full h-full font-mono text-sm text-gray-900 placeholder-gray-500 border border-gray-300 rounded-lg p-4 focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
-                placeholder={`Enter your ${activeTab.toUpperCase()} code here...`}
-              />
+            <div className="flex-1 p-4 min-h-0">
+              <div className="h-full">
+                <textarea
+                  value={formData[activeTab]}
+                  onChange={(e) => setFormData(prev => ({ ...prev, [activeTab]: e.target.value }))}
+                  className="w-full h-full font-mono text-sm text-gray-900 placeholder-gray-500 border border-gray-300 rounded-lg p-4 focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none overflow-auto scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-200 min-h-[300px]"
+                  placeholder={`Enter your ${activeTab.toUpperCase()} code here...`}
+                />
+              </div>
             </div>
 
             {/* Preview */}
             {formData.preview && (
-              <div className="border-t border-gray-200 p-4">
+              <div className="border-t border-gray-200 p-4 flex-shrink-0">
                 <h4 className="text-sm font-medium text-gray-900 mb-2">Preview</h4>
                 <div className="border border-gray-300 rounded-lg overflow-hidden">
-                  <iframe
-                    srcDoc={formData.preview}
-                    className="w-full h-32"
-                    title="Component Preview"
-                  />
+                  <div className="max-h-48 overflow-auto scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-200">
+                    <iframe
+                      srcDoc={formData.preview}
+                      className="w-full min-h-[8rem]"
+                      title="Component Preview"
+                    />
+                  </div>
                 </div>
               </div>
             )}
