@@ -1,0 +1,26 @@
+/* Additional app-specific styles */
+.preview-content {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* Ensure component previews don't break layout */
+.preview-content * {
+  box-sizing: border-box;
+}
+
+/* Animation for modal */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s ease-out;
+}
